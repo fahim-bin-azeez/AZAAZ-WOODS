@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://azaazwoods.com/products/teapoy-coffee-table</loc>
+    <lastmod>2026-07-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://azaazwoods.com/assets/images/hero_teapoy.jpg</image:loc>
+      <image:title>Azaaz Royal Solid Teak Wood Teapoy</image:title>
+      <image:caption>Azaaz Royal Solid Teak Wood Teapoy center table placed in front of a luxury navy blue sofa set</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azaazwoods.com/assets/images/showcase_detail.jpg</image:loc>
+      <image:title>Teapoy Brass Inlay Corner Detail</image:title>
+      <image:caption>Close-up detail of solid Burma teak wood grain and hand-fitted antique brass corner inlay</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azaazwoods.com/assets/images/showcase_walnut.jpg</image:loc>
+      <image:title>Teapoy Dark Walnut Stain Finish</image:title>
+      <image:caption>Solid wood teapoy center table in dark walnut stain finish</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azaazwoods.com/assets/images/gallery_living_room.jpg</image:loc>
+      <image:title>Teapoy Center Table in Living Room Layout</image:title>
+      <image:caption>Living room setup featuring a 3-seater navy blue sofa and central solid teak teapoy table</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://azaazwoods.com/assets/images/gallery_craftsmanship.jpg</image:loc>
+      <image:title>Artisan Mortise and Tenon Joinery</image:title>
+      <image:caption>Master woodworker chiseling mortise and tenon joinery for Azaaz teapoy</image:caption>
+    </image:image>
+  </url>
+</urlset>
