@@ -44,106 +44,92 @@
 
   <!-- ═══════════════════════════════
        SCROLL TEAPOY WIDGET (SVG)
+       Matches Azaaz Fluted Wood & Marble Teapoy
   ═══════════════════════════════ -->
   <div id="teapoy-widget" aria-hidden="true">
-    <svg id="teapoy-svg" viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg id="teapoy-svg" viewBox="0 0 220 165" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%"   stop-color="#c48a5a"/>
-          <stop offset="45%"  stop-color="#9b6035"/>
-          <stop offset="100%" stop-color="#6b3e1e"/>
+        <!-- Rich Mahogany / Teak Fluted Wood -->
+        <linearGradient id="gMahogany" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#a84b23"/>
+          <stop offset="50%"  stop-color="#8b3b18"/>
+          <stop offset="100%" stop-color="#61250c"/>
         </linearGradient>
-        <linearGradient id="gTop" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%"   stop-color="#7a4f2d"/>
-          <stop offset="25%"  stop-color="#c48a5a"/>
-          <stop offset="75%"  stop-color="#c48a5a"/>
-          <stop offset="100%" stop-color="#7a4f2d"/>
+        <linearGradient id="gSlatLight" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#69290e"/>
+          <stop offset="45%"  stop-color="#b5552a"/>
+          <stop offset="100%" stop-color="#5d230b"/>
         </linearGradient>
-        <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%"   stop-color="#d8c47c"/>
-          <stop offset="100%" stop-color="#b4a064"/>
+        <!-- Travertine / Carrara Marble Top -->
+        <linearGradient id="gMarble" x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0%"   stop-color="#f6f1e7"/>
+          <stop offset="45%"  stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#e5dccb"/>
         </linearGradient>
-        <linearGradient id="gPurpleGlow" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%"   stop-color="#3d37a8" stop-opacity="0.6"/>
-          <stop offset="100%" stop-color="#2d2878" stop-opacity="0"/>
+        <linearGradient id="gMarbleEdge" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#cbbda5"/>
+          <stop offset="50%"  stop-color="#dfd5c3"/>
+          <stop offset="100%" stop-color="#bfb096"/>
         </linearGradient>
-        <filter id="fShadow" x="-20%" y="-10%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#09071a" flood-opacity="0.8"/>
-        </filter>
-        <filter id="fGoldGlow" x="-80%" y="-80%" width="260%" height="260%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="g"/>
-          <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-        <clipPath id="cpTop">
-          <rect x="0" y="14" width="220" height="20"/>
+        <clipPath id="cpMarbleTop">
+          <rect x="12" y="22" width="196" height="16" rx="3"/>
         </clipPath>
       </defs>
 
-      <!-- Shadow under teapoy -->
-      <ellipse id="tp-shadow" cx="110" cy="152" rx="88" ry="6" fill="rgba(9,7,26,0.7)"/>
+      <!-- Soft floor shadow -->
+      <ellipse id="tp-shadow" cx="110" cy="153" rx="84" ry="6" fill="rgba(47, 42, 114, 0.14)"/>
 
-      <!-- BACK LEGS -->
-      <g id="tp-legs-back" style="opacity:0">
-        <rect x="40" y="34" width="10" height="104" rx="2.5" fill="url(#gWood)" opacity="0.55"/>
-        <rect x="170" y="34" width="10" height="104" rx="2.5" fill="url(#gWood)" opacity="0.55"/>
+      <!-- Tapered Angled Mahogany Legs -->
+      <g id="tp-legs" style="opacity:0">
+        <!-- Back left & right subtle legs -->
+        <polygon points="48,118 57,118 52,143 45,143" fill="#5e240c" opacity="0.72"/>
+        <polygon points="163,118 172,118 175,143 168,143" fill="#5e240c" opacity="0.72"/>
+        <!-- Front left tapered angled leg -->
+        <polygon points="34,118 46,118 39,151 29,151" fill="url(#gMahogany)"/>
+        <!-- Front right tapered angled leg -->
+        <polygon points="174,118 186,118 191,151 181,151" fill="url(#gMahogany)"/>
       </g>
 
-      <!-- LOWER SHELF -->
-      <g id="tp-shelf" style="opacity:0">
-        <rect x="40" y="106" width="140" height="9" rx="2" fill="url(#gWood)" stroke="#b4a064" stroke-width="0.5"/>
-        <line x1="48" y1="110" x2="172" y2="110" stroke="#c48a5a" stroke-width="0.5" stroke-opacity="0.5"/>
+      <!-- Fluted Solid Wood Body (Vertical Slats) -->
+      <g id="tp-body" style="opacity:0">
+        <!-- Base backing box -->
+        <rect x="26" y="38" width="168" height="82" rx="3" fill="#521e08"/>
+        <!-- 14 Vertical Fluted Wooden Slats -->
+        <rect x="28"  y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="40"  y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="52"  y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="64"  y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="76"  y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="88"  y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="100" y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="112" y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="124" y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="136" y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="148" y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="160" y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="172" y="39" width="10" height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <rect x="184" y="39" width="8"  height="80" rx="1.5" fill="url(#gSlatLight)"/>
+        <!-- Bottom trim rail -->
+        <rect x="26" y="116" width="168" height="5" rx="1.5" fill="#6b2b10"/>
+        <!-- Subtle gold brand emblem on fluted body -->
+        <rect x="97" y="72" width="26" height="10" rx="2" fill="rgba(197, 186, 107, 0.25)" stroke="#c5ba6b" stroke-width="0.6"/>
       </g>
 
-      <!-- FRONT LEGS -->
-      <g id="tp-legs-front" style="opacity:0">
-        <rect x="20" y="34" width="13" height="114" rx="2.5" fill="url(#gWood)" stroke="rgba(180,160,100,0.2)" stroke-width="0.5"/>
-        <rect x="187" y="34" width="13" height="114" rx="2.5" fill="url(#gWood)" stroke="rgba(180,160,100,0.2)" stroke-width="0.5"/>
-        <!-- leg inner detail lines -->
-        <line x1="26" y1="40" x2="26" y2="142" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-        <line x1="193" y1="40" x2="193" y2="142" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <!-- Veined Marble Tabletop -->
+      <g id="tp-marble-top" style="opacity:0">
+        <!-- Marble thickness edge -->
+        <rect x="12" y="32" width="196" height="7" rx="2" fill="url(#gMarbleEdge)"/>
+        <!-- Main marble slab -->
+        <rect x="12" y="21" width="196" height="13" rx="3" fill="url(#gMarble)" stroke="#d6cbb8" stroke-width="0.8"/>
+        <!-- Natural marble veins (animated stroke-dashoffset) -->
+        <path id="marble-vein1" d="M24,26 Q65,23 102,28 T192,25" stroke="#c7b89e" stroke-width="0.85" fill="none" stroke-dasharray="180" stroke-dashoffset="180"/>
+        <path id="marble-vein2" d="M36,30 Q90,27 140,31 T198,28" stroke="#b4a064" stroke-width="0.6" stroke-opacity="0.55" fill="none" stroke-dasharray="170" stroke-dashoffset="170"/>
       </g>
 
-      <!-- APRON RAIL -->
-      <g id="tp-apron" style="opacity:0">
-        <rect x="20" y="34" width="180" height="10" rx="2" fill="url(#gWood)" stroke="#b4a064" stroke-width="0.6"/>
-        <!-- carved decorative line -->
-        <line x1="32" y1="39" x2="188" y2="39" stroke="#b4a064" stroke-width="0.4" stroke-opacity="0.55"/>
-        <!-- small ornament dots -->
-        <circle cx="60"  cy="39" r="1.2" fill="#b4a064" opacity="0.6"/>
-        <circle cx="110" cy="39" r="1.5" fill="#b4a064" opacity="0.7"/>
-        <circle cx="160" cy="39" r="1.2" fill="#b4a064" opacity="0.6"/>
-      </g>
-
-      <!-- TABLETOP -->
-      <g id="tp-top" style="opacity:0">
-        <!-- Main surface plank -->
-        <rect x="1" y="14" width="218" height="20" rx="3.5" fill="url(#gTop)" stroke="#b4a064" stroke-width="0.8"/>
-        <!-- Wood grain lines (animated stroke-dashoffset) -->
-        <line id="grain1" x1="12" y1="18" x2="208" y2="18" stroke="#d4a85a" stroke-width="0.6" stroke-opacity="0.5" stroke-dasharray="196" stroke-dashoffset="196"/>
-        <line id="grain2" x1="12" y1="23" x2="208" y2="23" stroke="#5a2e0e" stroke-width="0.5" stroke-opacity="0.4" stroke-dasharray="196" stroke-dashoffset="196"/>
-        <line id="grain3" x1="12" y1="29" x2="208" y2="29" stroke="#d4a85a" stroke-width="0.4" stroke-opacity="0.3" stroke-dasharray="196" stroke-dashoffset="196"/>
-        <!-- Top surface highlight -->
-        <rect x="1" y="14" width="218" height="5" rx="3.5" fill="rgba(255,255,255,0.11)"/>
-        <!-- Bottom edge bevel -->
-        <rect x="1" y="30" width="218" height="4" rx="1.5" fill="rgba(0,0,0,0.25)"/>
-      </g>
-
-      <!-- BRASS FEET -->
-      <g id="tp-feet" style="opacity:0" filter="url(#fGoldGlow)">
-        <ellipse cx="26"  cy="147" rx="10" ry="5"   fill="url(#gGold)"/>
-        <ellipse cx="194" cy="147" rx="10" ry="5"   fill="url(#gGold)"/>
-        <ellipse cx="45"  cy="138" rx="7.5" ry="3.5" fill="url(#gGold)" opacity="0.75"/>
-        <ellipse cx="175" cy="138" rx="7.5" ry="3.5" fill="url(#gGold)" opacity="0.75"/>
-      </g>
-
-      <!-- SHEEN SWEEP (slides across tabletop) -->
-      <rect id="tp-sheen" x="-230" y="14" width="100" height="20"
-            fill="rgba(255,255,255,0.22)" transform="skewX(-18)"
-            clip-path="url(#cpTop)" style="pointer-events:none"/>
-
-      <!-- Purple glow aura behind teapoy (shows at peak) -->
-      <ellipse id="tp-aura" cx="110" cy="90" rx="80" ry="55"
-               fill="url(#gPurpleGlow)" opacity="0"/>
+      <!-- Marble Sheen Sweep -->
+      <rect id="tp-sheen" x="-220" y="21" width="80" height="16"
+            fill="rgba(255,255,255,0.65)" transform="skewX(-20)"
+            clip-path="url(#cpMarbleTop)" style="pointer-events:none"/>
     </svg>
 
     <!-- Stage label beneath SVG -->
@@ -167,7 +153,7 @@
   <nav class="navbar" id="navbar">
     <div class="nav-inner">
       <a href="#hero" class="nav-logo-wrap">
-        <img src="./assets/images/logo-white.jpg" alt="Azaaz Woods" class="nav-logo-img">
+        <img src="./assets/images/logo-light.png" alt="Azaaz Woods" class="nav-logo-img">
       </a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#collection">Collection</a></li>
@@ -201,7 +187,7 @@
     </div>
 
     <div class="hero-content">
-      <span class="hero-eyebrow">Azaaz Woods · Est. 2018</span>
+      <span class="hero-eyebrow">Azaaz Woods · Est. 2025</span>
       <h1 class="hero-title">Where <em>Wood</em><br>Tells a Story</h1>
       <p class="hero-sub">
         Handcrafted solid teak teapoy &amp; center tables —<br>
@@ -491,8 +477,8 @@
       <div class="craft-visual" data-aos>
         <img src="./assets/images/gallery_craftsmanship.jpg" alt="Craftsman at work" class="craft-img">
         <div class="craft-badge-float">
-          <span class="craft-badge-num">8+</span>
-          <span class="craft-badge-txt">Years of Craft</span>
+          <span class="craft-badge-num">2025</span>
+          <span class="craft-badge-txt">Established</span>
         </div>
       </div>
       <div class="craft-text" data-aos>
@@ -561,11 +547,6 @@
           <h3>Customization as You Need</h3>
           <p>Custom-made designs tailored to your specific requirements — specializing in teapoys and center tables that match your lifestyle and space.</p>
         </div>
-        <div class="why-card" data-aos>
-          <div class="why-icon">💬</div>
-          <h3>WhatsApp Support</h3>
-          <p>Chat directly with our craftsmen on +91 9746 97 87 97 for advice, custom quotes, and after-sales care.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -595,42 +576,6 @@
       <div class="gm-cell gm-wide" data-aos>
         <img src="./assets/images/products/az152_nesto_marble.jpg" alt="AZ 152 Nesto Marble Wooden Teapoy" loading="lazy">
         <div class="gm-label">AZ 152 · Nesto Marble</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════
-       TESTIMONIALS
-  ═══════════════════════════════ -->
-  <section class="section testimonials">
-    <div class="container">
-      <div class="section-label">Customer Love</div>
-      <h2 class="section-title">What Our Customers Say</h2>
-      <div class="testimonial-grid">
-        <div class="tcard" data-aos>
-          <div class="tcard-stars">★★★★★</div>
-          <p class="tcard-quote">"Absolutely gorgeous teapoy! The teak wood quality is outstanding — my interior designer friends couldn't believe it was factory-direct."</p>
-          <div class="tcard-author">
-            <span class="tcard-name">Priya Nair</span>
-            <span class="tcard-loc">Kochi, Kerala</span>
-          </div>
-        </div>
-        <div class="tcard" data-aos>
-          <div class="tcard-stars">★★★★★</div>
-          <p class="tcard-quote">"Ordered a custom size for our L-shaped sofa. Azaaz delivered exactly on spec, beautifully finished. The WhatsApp ordering process was so easy!"</p>
-          <div class="tcard-author">
-            <span class="tcard-name">Ramesh Kumar</span>
-            <span class="tcard-loc">Chennai, TN</span>
-          </div>
-        </div>
-        <div class="tcard" data-aos>
-          <div class="tcard-stars">★★★★★</div>
-          <p class="tcard-quote">"We've had it for 2 years — still looks brand new. The mortise joinery is rock solid. Worth every rupee and I'd recommend Azaaz to everyone."</p>
-          <div class="tcard-author">
-            <span class="tcard-name">Ananya Sharma</span>
-            <span class="tcard-loc">Pune, Maharashtra</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -709,7 +654,7 @@
   </section>
 
   <!-- ═══════════════════════════════
-       LOCATION
+       LOCATION & MAP
   ═══════════════════════════════ -->
   <section class="section location-section" id="location">
     <div class="container">
@@ -717,48 +662,22 @@
       <h2 class="section-title">Find <em>Azaaz Woods</em> in Kottakkal</h2>
       <p class="section-sub">Visit our woodworking studio in Malappuram, Kerala to inspect timber grain, finishes, and custom teapoy craftsmanship in person.</p>
 
-      <div class="location-single">
+      <div class="location-grid">
         <div class="location-card" data-aos>
           <div class="location-badge">Workshop &amp; Showroom</div>
           <h3>Azaaz Woods</h3>
-          <ul class="location-details">
-            <li>
-              <span class="loc-key">Building No / Flat No</span>
-              <span class="loc-val">17/317/B</span>
-            </li>
-            <li>
-              <span class="loc-key">Road / Street</span>
-              <span class="loc-val">Indianoor P.O.</span>
-            </li>
-            <li>
-              <span class="loc-key">Nearby Landmark</span>
-              <span class="loc-val">Near AKMHS School</span>
-            </li>
-            <li>
-              <span class="loc-key">City / Town / Village</span>
-              <span class="loc-val">Kottakkal</span>
-            </li>
-            <li>
-              <span class="loc-key">District</span>
-              <span class="loc-val">Malappuram</span>
-            </li>
-            <li>
-              <span class="loc-key">State</span>
-              <span class="loc-val">Kerala</span>
-            </li>
-            <li>
-              <span class="loc-key">Pin Code</span>
-              <span class="loc-val">676503</span>
-            </li>
-            <li>
-              <span class="loc-key">Contact Number</span>
-              <span class="loc-val"><a href="tel:+919947611420">+91 9947 61 14 20</a></span>
-            </li>
-            <li>
-              <span class="loc-key">WhatsApp Enquiry</span>
-              <span class="loc-val">+91 9746 97 87 97</span>
-            </li>
-          </ul>
+          <address class="location-address-lines">
+            17/317/B<br>
+            Indianoor P.O.<br>
+            Near AKMHS School<br>
+            Kottakkal<br>
+            Malappuram<br>
+            Kerala – 676503
+          </address>
+          <div class="location-contacts">
+            <p><strong>Phone:</strong> <a href="tel:+919947611420">+91 9947 61 14 20</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/919746978797" target="_blank" rel="noopener noreferrer">+91 9746 97 87 97</a></p>
+          </div>
           <div class="location-actions">
             <a href="https://wa.me/919746978797?text=Hello%20Azaaz%20Woods!%20I%20would%20like%20to%20visit%20your%20showroom%20at%2017%2F317%2FB%2C%20Indianoor%20P.O.%2C%20Kottakkal."
                class="btn btn-gold" target="_blank" rel="noopener noreferrer">
@@ -768,6 +687,16 @@
               Call +91 9947 61 14 20
             </a>
           </div>
+        </div>
+
+        <div class="map-frame-wrap" data-aos>
+          <iframe
+            title="Azaaz Woods Location — Near AKMHS School, Indianoor P.O., Kottakkal, Malappuram, Kerala"
+            src="https://maps.google.com/maps?q=AKMHS+School+Indianoor+Kottakkal+Malappuram+Kerala&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
         </div>
       </div>
     </div>
@@ -798,12 +727,12 @@
   <footer class="footer">
     <div class="footer-logo-row">
       <div class="container">
-        <img src="./assets/images/logo-white.jpg" alt="Azaaz Woods" class="footer-logo-img">
+        <img src="./assets/images/logo-footer.png" alt="Azaaz Woods" class="footer-logo-img">
       </div>
     </div>
     <div class="container footer-inner">
       <div class="footer-brand">
-        <p>Handcrafting luxury solid wood teapoys and center tables since 2018. Factory-direct, built to order.</p>
+        <p>Handcrafting luxury solid wood teapoys and center tables since 2025. Factory-direct, built to order.</p>
         <a href="https://wa.me/919746978797?text=Hello%20Azaaz%20Woods!"
            class="wa-btn-footer" target="_blank" rel="noopener noreferrer">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
@@ -828,9 +757,9 @@
       <div class="footer-links">
         <h4>Products</h4>
         <ul>
-          <li><a href="#collection">Royal Teak Teapoy</a></li>
-          <li><a href="#collection">Dark Walnut Teapoy</a></li>
-          <li><a href="#collection">Rosewood Carved Teapoy</a></li>
+          <li><a href="#collection">AZ 103 · Luxure Square</a></li>
+          <li><a href="#collection">AZ 104 · Luxure Round</a></li>
+          <li><a href="#collection">AZ 109 · Benzo Marble</a></li>
           <li><a href="https://wa.me/919746978797?text=Bespoke%20order" target="_blank" rel="noopener noreferrer">Bespoke Orders</a></li>
         </ul>
       </div>
@@ -845,7 +774,7 @@
     </div>
     <div class="footer-bottom">
       <div class="container">
-        <p>© 2026 Azaaz Woods Fine Furniture. All rights reserved.</p>
+        <p>© <span id="copyright-year">2026</span> Azaaz Woods Fine Furniture. All rights reserved.</p>
         <p><a href="sitemap.xml">Sitemap</a> · <a href="llms.txt">AI Guide</a></p>
       </div>
     </div>

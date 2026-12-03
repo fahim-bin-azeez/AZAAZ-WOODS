@@ -1,16 +1,22 @@
 /* ============================================================
    AZAAZ WOODS — Interactive JavaScript
    Features:
-     1. Scroll-driven SVG Teapoy Assembly (0% -> 100%)
-     2. Navbar scroll state & active link highlight
-     3. Mobile hamburger menu
-     4. Scroll-reveal (AOS)
-     5. FAQ accordion
-     6. Hero slow zoom & smooth anchor scrolling
+     1. Scroll-driven Fluted Wood & Marble Teapoy SVG (0% -> 100%)
+     2. Dynamic copyright year
+     3. Navbar scroll state & active link highlight
+     4. Mobile hamburger menu
+     5. Scroll-reveal (AOS)
+     6. FAQ accordion & smooth anchor scrolling
    ============================================================ */
 
 (function () {
   'use strict';
+
+  /* ── Dynamic Copyright Year ── */
+  const yearEl = document.getElementById('copyright-year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
 
   /* ── Helpers ── */
   function clamp(val, min, max) {
@@ -21,23 +27,16 @@
     return clamp((pct - start) / (end - start), 0, 1);
   }
 
-  /* ── 1. Scroll-Driven SVG Teapoy Animation ── */
+  /* ── 1. Scroll-Driven Fluted Wood & Marble Teapoy SVG ── */
   const teapoyWidget = document.getElementById('teapoy-widget');
   const tpShadow     = document.getElementById('tp-shadow');
-  const tpLegsBack   = document.getElementById('tp-legs-back');
-  const tpLegsFront  = document.getElementById('tp-legs-front');
-  const tpShelf      = document.getElementById('tp-shelf');
-  const tpApron      = document.getElementById('tp-apron');
-  const tpTop        = document.getElementById('tp-top');
-  const tpFeet       = document.getElementById('tp-feet');
+  const tpLegs       = document.getElementById('tp-legs');
+  const tpBody       = document.getElementById('tp-body');
+  const tpMarbleTop  = document.getElementById('tp-marble-top');
   const tpSheen      = document.getElementById('tp-sheen');
-  const tpAura       = document.getElementById('tp-aura');
   const tpLabel      = document.getElementById('teapoy-label');
-  const grains       = [
-    document.getElementById('grain1'),
-    document.getElementById('grain2'),
-    document.getElementById('grain3')
-  ];
+  const vein1        = document.getElementById('marble-vein1');
+  const vein2        = document.getElementById('marble-vein2');
 
   function updateTeapoyOnScroll() {
     if (!teapoyWidget) return;
@@ -45,81 +44,57 @@
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const pct = maxScroll > 0 ? clamp(window.scrollY / maxScroll, 0, 1) : 0;
 
-    // Stage 1: Back legs & shadow (0% -> 18%)
-    const pBack = progress(pct, 0.0, 0.18);
-    if (tpShadow) tpShadow.style.opacity = (0.25 + pBack * 0.65).toFixed(3);
-    if (tpLegsBack) {
-      tpLegsBack.style.opacity = pBack.toFixed(3);
-      tpLegsBack.style.transform = `translateY(${((1 - pBack) * -22).toFixed(1)}px)`;
+    // Stage 1: Tapered angled mahogany legs & shadow (0% -> 22%)
+    const pLegs = progress(pct, 0.0, 0.22);
+    if (tpShadow) tpShadow.style.opacity = (0.25 + pLegs * 0.65).toFixed(3);
+    if (tpLegs) {
+      tpLegs.style.opacity = pLegs.toFixed(3);
+      tpLegs.style.transform = `translateY(${((1 - pLegs) * -18).toFixed(1)}px)`;
     }
 
-    // Stage 2: Front legs lock in (14% -> 34%)
-    const pFront = progress(pct, 0.14, 0.34);
-    if (tpLegsFront) {
-      tpLegsFront.style.opacity = pFront.toFixed(3);
-      tpLegsFront.style.transform = `translateY(${((1 - pFront) * -28).toFixed(1)}px)`;
+    // Stage 2: Fluted mahogany body & slats (18% -> 46%)
+    const pBody = progress(pct, 0.18, 0.46);
+    if (tpBody) {
+      tpBody.style.opacity = pBody.toFixed(3);
+      tpBody.style.transform = `scaleY(${(0.55 + pBody * 0.45).toFixed(3)})`;
+      tpBody.style.transformOrigin = 'center bottom';
     }
 
-    // Stage 3: Lower shelf & apron rail join (30% -> 50%)
-    const pFrame = progress(pct, 0.30, 0.50);
-    if (tpShelf) {
-      tpShelf.style.opacity = pFrame.toFixed(3);
-      tpShelf.style.transform = `scaleX(${(0.4 + pFrame * 0.6).toFixed(3)})`;
-      tpShelf.style.transformOrigin = 'center';
-    }
-    if (tpApron) {
-      tpApron.style.opacity = pFrame.toFixed(3);
-      tpApron.style.transform = `translateY(${((1 - pFrame) * -14).toFixed(1)}px)`;
+    // Stage 3: Marble tabletop lowers into place (44% -> 68%)
+    const pTop = progress(pct, 0.44, 0.68);
+    if (tpMarbleTop) {
+      tpMarbleTop.style.opacity = pTop.toFixed(3);
+      tpMarbleTop.style.transform = `translateY(${((1 - pTop) * -26).toFixed(1)}px)`;
     }
 
-    // Stage 4: Tabletop assembles & wood grain draws (48% -> 70%)
-    const pTop = progress(pct, 0.48, 0.66);
-    if (tpTop) {
-      tpTop.style.opacity = pTop.toFixed(3);
-      tpTop.style.transform = `translateY(${((1 - pTop) * -26).toFixed(1)}px)`;
-    }
+    // Stage 4: Natural marble veins draw in (56% -> 78%)
+    const pVein = progress(pct, 0.56, 0.78);
+    if (vein1) vein1.style.strokeDashoffset = (180 * (1 - pVein)).toFixed(1);
+    if (vein2) vein2.style.strokeDashoffset = (170 * (1 - pVein)).toFixed(1);
 
-    const pGrain = progress(pct, 0.56, 0.74);
-    grains.forEach(function (g) {
-      if (g) {
-        g.style.strokeDashoffset = (196 * (1 - pGrain)).toFixed(1);
-      }
-    });
-
-    // Stage 5: Brass feet glow, aura & sheen sweep (68% -> 88%)
-    const pFinish = progress(pct, 0.68, 0.84);
-    if (tpFeet) {
-      tpFeet.style.opacity = pFinish.toFixed(3);
-      tpFeet.style.transform = `scale(${(0.85 + pFinish * 0.15).toFixed(3)})`;
-      tpFeet.style.transformOrigin = 'center bottom';
-    }
-    if (tpAura) {
-      tpAura.setAttribute('opacity', (pFinish * 0.55).toFixed(3));
-    }
+    // Stage 5: Marble sheen sweep (72% -> 90%)
     if (tpSheen) {
       const pSheen = progress(pct, 0.72, 0.90);
-      const sheenX = -230 + pSheen * 460;
+      const sheenX = -220 + pSheen * 440;
       tpSheen.setAttribute('x', sheenX.toFixed(1));
     }
 
-    // Stage 6: Gentle fade as footer reaches bottom (90% -> 100%)
+    // Stage 6: Soft fade near footer (90% -> 100%)
     const pFadeOut = progress(pct, 0.90, 1.0);
     teapoyWidget.style.opacity = (1 - pFadeOut * 0.88).toFixed(3);
 
     // Update stage label
     if (tpLabel) {
-      if (pct < 0.16) {
-        tpLabel.textContent = '01 · Timber Ready';
-      } else if (pct < 0.34) {
-        tpLabel.textContent = '02 · Legs Locked';
-      } else if (pct < 0.52) {
-        tpLabel.textContent = '03 · Joinery Fitted';
-      } else if (pct < 0.70) {
-        tpLabel.textContent = '04 · Top & Grain';
-      } else if (pct < 0.88) {
-        tpLabel.textContent = '05 · Brass & Sheen';
+      if (pct < 0.20) {
+        tpLabel.textContent = '01 · Tapered Legs';
+      } else if (pct < 0.46) {
+        tpLabel.textContent = '02 · Fluted Wood';
+      } else if (pct < 0.72) {
+        tpLabel.textContent = '03 · Marble Top';
+      } else if (pct < 0.90) {
+        tpLabel.textContent = '04 · Veined Polish';
       } else {
-        tpLabel.textContent = 'Heirloom Teapoy';
+        tpLabel.textContent = 'Azaaz Teapoy';
       }
     }
   }
@@ -135,7 +110,7 @@
     }
 
     const navH = parseInt(getComputedStyle(document.documentElement)
-      .getPropertyValue('--nav-h'), 10) || 76;
+      .getPropertyValue('--nav-h'), 10) || 78;
     let currentId = '';
 
     sections.forEach(function (section) {
@@ -147,7 +122,7 @@
 
     navLinkEls.forEach(function (link) {
       link.style.color = link.getAttribute('href') === '#' + currentId
-        ? 'var(--gold-bright)'
+        ? 'var(--mahogany)'
         : '';
     });
   }
@@ -246,7 +221,7 @@
       if (target) {
         e.preventDefault();
         const navH = parseInt(getComputedStyle(document.documentElement)
-          .getPropertyValue('--nav-h'), 10) || 76;
+          .getPropertyValue('--nav-h'), 10) || 78;
         const top = target.getBoundingClientRect().top + window.scrollY - navH;
         window.scrollTo({ top: top, behavior: 'smooth' });
       }
